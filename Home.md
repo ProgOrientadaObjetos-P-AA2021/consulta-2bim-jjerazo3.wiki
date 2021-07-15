@@ -47,3 +47,60 @@ Class Dog puede extenderse a la clase “Animal” e implementar la interfaz com
 - Una interfaz no puede ser instanciada
 - Una referencia de interfaz puede señalar objetos de sus clases de implementación
 - Una interfaz puede extenderse desde una o varias interfaces. Una clase puede extender solo una clase pero implementar cualquier    cantidad de interfaces
+
+**Principio de segregación de interfaces**
+El principio de segregación de interfaces viene a decir que ninguna clase debería depender de métodos que no usa. Por tanto, cuando creemos interfaces que definan comportamientos, es importante estar seguros de que todas las clases que implementen esas interfaces vayan a necesitar y ser capaces de agregar comportamientos a todos los métodos. En caso contrario, es mejor tener varias interfaces más pequeñas.
+Las interfaces nos ayudan a desacoplar módulos entre sí. Esto es así porque si tenemos una interfaz que explica el comportamiento que el módulo espera para comunicarse con otros módulos, nosotros siempre podremos crear una clase que lo implemente de modo que cumpla las condiciones.
+El módulo que describe la interfaz no tiene que saber nada sobre nuestro código y, sin embargo, nosotros podemos trabajar con él sin problemas.
+
+**El problema**
+La problemática surge cuando esas interfaces intentan definir más cosas de las debidas, lo que se denominan fat interfaces.
+Probablemente ocurrirá que las clases hijas acabarán por no usar muchos de esos métodos, y habrá que darles una implementación.
+Muy habitual es lanzar una excepción, o simplemente no hacer nada.
+Pero, al igual que vimos en algún ejemplo en el principio de sustitución de Liskov, esto es peligroso. Si lanzamos una excepción, es más que probable que el módulo que define esa interfaz use el método en algún momento, y esto hará fallar nuestro programa.
+El resto de implementaciones “por defecto” que podamos dar, pueden generar efectos secundarios que no esperemos, y a los que sólo podemos responder conociendo el código fuente del módulo en cuestión, cosa que no nos interesa.
+
+**Ejemplo**
+Imagina que tienes una tienda de CDs de música, y que tienes modelados tus productos de esta manera:
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/38f76df301035e98cc91263c63c35ac83bae2347/Image%2015-7-21%20at%2012.12.jpg)
+
+El producto tiene una serie de propiedades que nuestra clase CD sobrescribirá de algún modo.
+Pero ahora has decidido ampliar mercado, y empezar a vender DVDs también.
+El problema es que para los DVDs necesitas almacenar también la clasificación por edades, porque tienes que asegurarte de que no vendes películas no adecuadas según la edad del cliente.
+Lo más directo sería simplemente añadir la nueva propiedad a la interfaz:
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/38f76df301035e98cc91263c63c35ac83bae2347/Image%2015-7-21%20at%2012.13.jpg)
+
+¿Qué ocurre ahora con los CDs? Que se ven obligados a implementar recommendedAge, pero no van a saber qué hacer con ello, así que lanzarán una excepción:
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/38f76df301035e98cc91263c63c35ac83bae2347/Image%2015-7-21%20at%2012.13%20(1).jpg)
+
+Con todos los problemas asociados que hemos visto antes.
+Además, se forma una dependencia muy fea, en la que cada vez que añadimos algo a Product, nos vemos obligados a modificar CD con cosas que no necesita.
+Podríamos hacer algo tal que así:
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/38f76df301035e98cc91263c63c35ac83bae2347/Image%2015-7-21%20at%2012.13%20(2).jpg)
+
+Y hacer que nuestras clases extiendan de aquí.
+Esto solucionaría el problema a corto plazo, pero hay algunas cosas que pueden seguir sin funcionar demasiado bien.
+Por ejemplo, si hay otro producto que necesite categorización por edades, necesitaremos repetir parte de esta interfaz.
+Además, esto no nos permitiría realizar operaciones comunes a productos que tengan esta característica.
+La alternativa es segregar las interfaces, y que cada clase utilice las que necesite. Tendríamos por tanto una interfaz nueva:
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/38f76df301035e98cc91263c63c35ac83bae2347/Image%2015-7-21%20at%2012.13%20(3).jpg)
+
+Y ahora nuestra clase DVD implementará las dos interfaces:
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/38f76df301035e98cc91263c63c35ac83bae2347/Image%2015-7-21%20at%2012.14.jpg)
+
+La ventaja de esta solución es que ahora podemos tener código AgeAware, y todas las clases que implementen esta interfaz podrían participar en código común.
+
+**Conclusión**
+El principio de segregación de interfaces nos ayuda a no obligar a ninguna clase a implementar métodos que no utiliza. Esto nos evitará problemas que nos pueden llevar a errores inesperados y a dependencias no deseadas. Además nos ayuda a reutilizar código de forma más inteligente.
+
+
+**Bibliografia**
+https://guru99.es/java-interface/
+https://devexperto.com/principio-de-segregacion-de-interfaces/
+https://alexandrefreire.com/principios-solid/segregacion-interfaces/
