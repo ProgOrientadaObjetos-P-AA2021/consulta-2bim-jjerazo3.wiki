@@ -34,6 +34,7 @@ El libro de reglas de la interfaz dice:
 - Una interfaz es una clase 100% abstracta y solo tiene métodos abstractos.
 - La clase puede implementar cualquier cantidad de interfaces.
 Class Dog puede extenderse a la clase “Animal” e implementar la interfaz como “Pet”.
+
 ![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/f96bad7c9cc68b139262db8cb0e66d24d9553bd2/a32_4.jpg)
 
 **Diferencia entre clase e interfaz**
