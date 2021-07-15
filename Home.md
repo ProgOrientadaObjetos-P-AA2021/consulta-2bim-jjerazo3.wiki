@@ -13,4 +13,8 @@ Hoy, es posible agregar una implementación predeterminada a un método de inter
 
 Sin embargo, tales métodos constituyen lo que son, en esencia, características de uso especial, y la intención original detrás de la interfaz aún permanece. Por lo tanto, como regla general, con frecuencia creará y utilizará interfaces en las que no se utilizarán estas nuevas funciones. Por esta razón, comenzaremos discutiendo la interfaz en su forma tradicional. Las nuevas funciones de la interfaz se describen más adelante.
 
-Aquí hay una forma general simplificada de una interfaz tradicional:
+**¿Por qué se requiere una interfaz?**
+
+Para comprender mejor el concepto de la interfaz Java, veamos un ejemplo. La clase “Reproductor multimedia” tiene dos subclases: reproductor de CD y reproductor de DVD. Cada uno tiene su método de implementación único para reproducir música.
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/a80605b182303f92374087ab1d1bb1a93c637d01/image.png)
