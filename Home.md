@@ -14,4 +14,3 @@ Hoy, es posible agregar una implementación predeterminada a un método de inter
 Sin embargo, tales métodos constituyen lo que son, en esencia, características de uso especial, y la intención original detrás de la interfaz aún permanece. Por lo tanto, como regla general, con frecuencia creará y utilizará interfaces en las que no se utilizarán estas nuevas funciones. Por esta razón, comenzaremos discutiendo la interfaz en su forma tradicional. Las nuevas funciones de la interfaz se describen más adelante.
 
 Aquí hay una forma general simplificada de una interfaz tradicional:
-![](https://ibb.co/TrnZrtF)
