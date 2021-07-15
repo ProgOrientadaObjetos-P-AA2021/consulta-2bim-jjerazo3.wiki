@@ -18,3 +18,31 @@ Sin embargo, tales métodos constituyen lo que son, en esencia, características
 Para comprender mejor el concepto de la interfaz Java, veamos un ejemplo. La clase “Reproductor multimedia” tiene dos subclases: reproductor de CD y reproductor de DVD. Cada uno tiene su método de implementación único para reproducir música.
 
 ![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/a80605b182303f92374087ab1d1bb1a93c637d01/image.png)
+
+Otra clase, “Combo drive”, hereda tanto CD como DVD (ver imagen a continuación). ¿Qué método de juego debería heredar? Esto puede causar serios problemas de diseño. Y, por lo tanto, Java no permite herencia múltiple.
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/f96bad7c9cc68b139262db8cb0e66d24d9553bd2/a32_2.jpg)
+
+Ahora tomemos otro ejemplo de Dog.
+
+Supongamos que tiene un requisito en el que la clase “perro” hereda la clase “animal” y “mascota” (ver imagen a continuación). Pero no puedes extender dos clases en Java. Entonces, ¿qué harías? La solución es Interface.
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/f96bad7c9cc68b139262db8cb0e66d24d9553bd2/a32_3.jpg)
+
+El libro de reglas de la interfaz dice:
+
+- Una interfaz es una clase 100% abstracta y solo tiene métodos abstractos.
+- La clase puede implementar cualquier cantidad de interfaces.
+Class Dog puede extenderse a la clase “Animal” e implementar la interfaz como “Pet”.
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/f96bad7c9cc68b139262db8cb0e66d24d9553bd2/a32_4.jpg)
+
+**Diferencia entre clase e interfaz**
+
+![](https://github.com/ProgOrientadaObjetos-P-AA2021/consulta-2bim-jjerazo3/blob/206a633acba2b41e8474290ffdf456eaa5daa4b5/Image%2015-7-21%20at%2012.07.jpg)
+
+**Resumen**
+- La clase que implementa la interfaz necesita proporcionar funcionalidad para los métodos declarados en la interfaz
+- Todos los métodos en una interfaz son implícitamente públicos y abstractos
+- Una interfaz no puede ser instanciada
+- Una referencia de interfaz puede señalar objetos de sus clases de implementación
+- Una interfaz puede extenderse desde una o varias interfaces. Una clase puede extender solo una clase pero implementar cualquier    cantidad de interfaces
